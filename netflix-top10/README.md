@@ -19,6 +19,35 @@ It has all of Netflix's columns plus two derived ones, `format` (Film/TV) and
 
 **through** is the last Sunday in the data; **downloaded** is the day it was fetched.
 
+## Data dictionary
+
+Each row is one title on one list in one week (a "title-week"). The teaching CSV has 11 columns:
+9 from Netflix and 2 derived ones.
+
+| Column | Description | Type | Values / units | Example | Missing |
+| --- | --- | --- | --- | --- | --- |
+| `week` | Last day (Sunday) of the Monday–Sunday week | Date | YYYY-MM-DD, from 2021-07-04 | 2026-12-06 | None |
+| `category` | Which of Netflix's 4 global lists the row is on | Categorical (nominal) | Films (English), Films (Non-English), TV (English), TV (Non-English) | TV (English) | None |
+| `weekly_rank` | Position on that list that week | Ordinal | 1 (top) to 10 | 1 | None |
+| `show_title` | Film or series name | Categorical (identifier) | Text | Trinity | None |
+| `season_title` | Season name | Categorical (identifier) | Text | Trinity: Season 1 | Blank for films and some TV titles |
+| `weekly_hours_viewed` | Total hours watched that week | Quantitative | Hours, rounded by Netflix | 59,600,000 | None |
+| `runtime` | Length of the film or season | Quantitative | Hours | 4.4167 | Weeks before 2023-06-18 |
+| `weekly_views` | Hours viewed ÷ runtime | Quantitative | Views, rounded by Netflix | 13,500,000 | Weeks before 2023-06-18 |
+| `cumulative_weeks_in_top_10` | Weeks on the list so far, including this one | Quantitative (count) | Weeks, 1 or more | 1 | None |
+| `format` | Derived from `category` | Categorical (binary) | Film, TV | TV | None |
+| `language` | Derived from `category` | Categorical (binary) | English, Non-English | English | None |
+
+Notes for analysis:
+
+- Every week has 40 rows: 10 titles on each of the 4 lists.
+- The same title appears in many weeks, so rows are not independent. For one row per title, keep
+  `cumulative_weeks_in_top_10 == 1` (the debut week).
+- Only Top 10 titles appear, so the data describes hits, not typical Netflix viewing.
+- `weekly_rank` is ordinal; avoid averaging it.
+- The CODAP plugin renames some columns: `rank`, `hours_viewed`, `views`, `weeks_in_top10`, and
+  `title` (the season title when there is one, otherwise the show title).
+
 ## Use it in CODAP
 
 [Open the Netflix Top 10 plugin in CODAP](https://codap.concord.org/app/?di=https://wvc-math.github.io/data/netflix-top10/codap/index.html)
