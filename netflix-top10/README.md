@@ -39,10 +39,13 @@ Each row is one title on one list in one week (a "title-week"). The teaching CSV
 | `language` | Derived from `category` | Categorical (binary) | English, Non-English | English | None |
 
 Notes for analysis:
+Each row is one title in one week. A title gets a new row for every week it stays in the Top 10. In the latest week, for example, Dr. Seuss' The Grinch has cumulative_weeks_in_top_10 = 18, so that one film has 18 rows in the file: one for each of its 18 weeks on the list.
+
+Many statistical methods, such as t-tests and chi-square tests, assume each row is a separate, unrelated observation. Here that isn't true: A hit that stays for 18 weeks counts 18 times, while a title that lasts one week counts once. Long-running hits dominate the results. A title's weeks are related to each other. If it had high views last week, it probably has high views this week. So 18 rows of the same film carry much less information than 18 different films.
+
+The simplest way is to keep only one row per title, use each title's first week in the Top 10, which is the row where cumulative_weeks_in_top_10 equals 1, or the "debut week". cumulative_weeks_in_top_10 == 1 is Python's way of testing for the debut week. That filter leaves each title exactly once, which is what the CODAP plugin's "Debut week only" option do.
 
 - Every week has 40 rows: 10 titles on each of the 4 lists.
-- The same title appears in many weeks, so rows are not independent. For one row per title, keep
-  `cumulative_weeks_in_top_10 == 1` (the debut week).
 - Only Top 10 titles appear, so the data describes hits, not typical Netflix viewing.
 - `weekly_rank` is ordinal; avoid averaging it.
 - The CODAP plugin renames some columns: `rank`, `hours_viewed`, `views`, `weeks_in_top10`, and
