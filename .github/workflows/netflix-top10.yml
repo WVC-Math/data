@@ -1,0 +1,50 @@
+name: Netflix Top 10 weekly download
+
+# Netflix posts each new week on Tuesday; this runs every Wednesday
+# at 15:17 UTC (7:17 am Pacific standard time) and can also be started by hand
+# from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "17 15 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: netflix-top10
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install pandas requests nbconvert ipykernel
+
+      - name: Run the notebook
+        working-directory: netflix-top10
+        run: |
+          jupyter nbconvert --to notebook --execute Netflix_Top10_Downloader.ipynb \
+            --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=600
+
+      - name: Commit new data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add netflix-top10/netflix_data
+          # Commit only when a new week was saved, not just a new log line
+          if ! git diff --cached --name-only | grep -qv 'download_log.csv$'; then
+            echo "No new Netflix week; nothing to commit."
+            exit 0
+          fi
+          WEEK=$(tail -n 1 netflix-top10/netflix_data/download_log.csv | cut -d, -f2)
+          git commit -m "Netflix Top 10 data through ${WEEK}"
+          git push
