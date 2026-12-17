@@ -35,13 +35,16 @@ jobs:
           jupyter nbconvert --to notebook --execute Netflix_Top10_Downloader.ipynb \
             --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=600
 
+      - name: Update the list of weekly links in the README
+        run: python netflix-top10/update_readme_links.py
+
       - name: Commit new data files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add netflix-top10/netflix_data
+          git add netflix-top10/netflix_data netflix-top10/README.md
           # Commit only when a new week was saved, not just a new log line
-          if ! git diff --cached --name-only | grep -qv 'download_log.csv$'; then
+          if ! git diff --cached --name-only | grep -q 'netflix_top10_'; then
             echo "No new Netflix week; nothing to commit."
             exit 0
           fi

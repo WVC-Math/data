@@ -64,11 +64,27 @@ For a direct link that never changes, use
 `https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_latest.csv`
 in Colab (`pd.read_csv(url)`), Google Sheets or CODAP's *Import from URL*.
 
+## Data file links
+
+<!-- weekly-links:start -->
+**Latest (fixed link, always the newest week):**
+<https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_latest.csv>
+
+**Every saved week, newest first.** Each file holds the full history up to its week.
+
+| Data through (week ending) | Downloaded | Teaching CSV | Netflix CSV | Netflix TSV (original) |
+| --- | --- | --- | --- | --- |
+| 2026-12-13 | 2026-12-16 | [teaching](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_through_2026-12-13_downloaded_2026-12-16.csv) | [csv](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_global_through_2026-12-13_downloaded_2026-12-16.csv) | [tsv](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_global_through_2026-12-13_downloaded_2026-12-16.tsv) |
+| 2026-12-06 | 2026-12-15 | [teaching](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_through_2026-12-06_downloaded_2026-12-15.csv) | [csv](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_global_through_2026-12-06_downloaded_2026-12-15.csv) | [tsv](https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_global_through_2026-12-06_downloaded_2026-12-15.tsv) |
+<!-- weekly-links:end -->
+
+The weekly workflow rewrites this list each time it saves a new week.
+
 ## How it refreshes
 
 The workflow in `.github/workflows/netflix-top10.yml` runs
 `Netflix_Top10_Downloader.ipynb` every Wednesday and commits the files only when a new week
-has appeared. To refresh right away: **Actions → Netflix Top 10 weekly download → Run workflow**.
+has appeared. It then runs `update_readme_links.py` to refresh the list in the section above. To refresh right away: **Actions → Netflix Top 10 weekly download → Run workflow**.
 
 To run the notebook on your own computer, open it in Jupyter and choose
 **Restart & Run All**. It prints the full path of every file it saves. In Google Colab,
