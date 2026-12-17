@@ -64,6 +64,18 @@ For a direct link that never changes, use
 `https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_latest.csv`
 in Colab (`pd.read_csv(url)`), Google Sheets or CODAP's *Import from URL*.
 
+## Teaching materials
+
+Ready-to-use activities built on this data. The notebooks read the fixed "latest" link, so they
+always use the newest week. The CODAP documents hold a snapshot of the debut-week titles
+(June 2023 to the week ending 2026-12-13).
+
+| Activity | Jupyter / Colab | CODAP |
+| --- | --- | --- |
+| Summary statistics and graphs | [Open in Colab](https://colab.research.google.com/github/WVC-Math/data/blob/main/netflix-top10/notebooks/Netflix_Top10_Summary_Statistics.ipynb) · [file](notebooks/Netflix_Top10_Summary_Statistics.ipynb) | [Open in CODAP](https://codap.concord.org/app/?url=https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/codap/Netflix_Top10_Summary_Statistics.codap) · [file](codap/Netflix_Top10_Summary_Statistics.codap) |
+| Confidence interval for a proportion | [Open in Colab](https://colab.research.google.com/github/WVC-Math/data/blob/main/netflix-top10/notebooks/Netflix_Top10_Proportion_Confidence_Interval.ipynb) · [file](notebooks/Netflix_Top10_Proportion_Confidence_Interval.ipynb) | |
+| Inference for two means | | [Open in CODAP](https://codap.concord.org/app/?url=https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/codap/Netflix_Top10_Inference.codap) · [file](codap/Netflix_Top10_Inference.codap) |
+
 ## Data file links
 
 <!-- weekly-links:start -->
