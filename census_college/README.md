@@ -9,7 +9,7 @@ PUMS is published by the US Census Bureau every year and covers roughly 1% of th
 Field of degree exists only for people with a bachelor's degree or higher, so people whose highest education is some college or an associate's degree have blank field columns. The newest 1-year PUMS confirmed is 2024; the notebook falls back to earlier years if a file is missing.
 
 ## The files
-The person and household files can be used alone, and the joined file combines them.  The three CSV files are in  [`netflix_data/`](netflix_data/). 
+The person and household files can be used alone, and the joined file combines them.  The three CSV files are in  [`data/`](data/). 
 
 | File | One row is | Columns |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ All are quantitative. Blank cells mean not applicable (for example, wages for a 
 
 - **Small groups are tiny.** In 5,000 people, a single field of degree, or a group such as Alaska Natives, may have only a handful of rows.
 ## CODAP
-
+[Open the data file in CODAP](https://codap.concord.org/app/?di=https://wvc-math.github.io/data/census_college/codap/index.html)
 ## Source URLs
 Data the notebook downloads (the national 2024 1-year person and housing files csv_pus.zip and csv_hus.zip):
 
