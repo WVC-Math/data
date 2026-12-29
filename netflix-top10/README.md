@@ -62,7 +62,7 @@ repository (Settings → Pages → Deploy from branch `main`, folder `/ (root)`)
 
 For a direct link that never changes, use
 `https://raw.githubusercontent.com/WVC-Math/data/main/netflix-top10/netflix_data/netflix_top10_teaching_latest.csv`
-in Colab (`pd.read_csv(url)`), Google Sheets or CODAP's *Import from URL*.
+in Python in Jupyter Notebook (`pd.read_csv()`), Google Sheets or CODAP's *Import from URL*.
 
 ## Data file links
 
