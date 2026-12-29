@@ -11,13 +11,13 @@ It has all of Netflix's columns plus two derived ones, `format` (Film/TV) and
 
 | File | Contents |
 | --- | --- |
-| `netflix_top10_global_through_…_downloaded_….tsv` | Netflix's file exactly as published |
-| `netflix_top10_global_through_…_downloaded_….csv` | Same data as CSV |
-| `netflix_top10_teaching_through_…_downloaded_….csv` | Same data plus `format` and `language` |
+| `netflix_top10_global_`**through**`_…_`**downloaded**`_….tsv` | Netflix's file exactly as published |
+| `netflix_top10_global_`**through**`_…_`**downloaded**`_….csv` | Same data as CSV |
+| `netflix_top10_teaching_`**through**`_…_`**downloaded**`_….csv` | Same data plus `format` and `language` |
 | `netflix_top10_teaching_latest.csv` | Newest teaching CSV under a fixed name |
 | `download_log.csv` | One row per saved download |
 
-**through** is the last Sunday in the data; **downloaded** is the day it was fetched.
+Where **through** is the last Sunday in the data; **downloaded** is the day it was fetched.
 
 ## Data dictionary
 
