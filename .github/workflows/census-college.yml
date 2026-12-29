@@ -1,0 +1,50 @@
+name: Census college sample yearly refresh
+
+# Runs census_college/census_pums_college_sample.ipynb and commits the CSV files to
+# census_college/data/. The Census Bureau usually releases the 1-year PUMS in the fall,
+# so this checks on the 15th of October, November, December and January at 15:23 UTC,
+# and can also be started by hand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "23 15 15 10,11,12,1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: census-college
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install pandas numpy requests nbconvert ipykernel
+
+      - name: Run the notebook
+        working-directory: census_college
+        run: |
+          jupyter nbconvert --to notebook --execute census_pums_college_sample.ipynb \
+            --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=3600
+
+      - name: Commit new data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add census_college/data
+          if git diff --cached --quiet; then
+            echo "No new PUMS year; nothing to commit."
+            exit 0
+          fi
+          YEAR=$(ls census_college/data/pums_college_persons_sample_*.csv | sed 's/.*_\([0-9]*\)\.csv/\1/' | sort | tail -n 1)
+          git commit -m "Census college sample from ${YEAR} ACS PUMS"
+          git push
