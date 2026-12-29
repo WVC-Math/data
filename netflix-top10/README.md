@@ -87,11 +87,6 @@ The workflow in `.github/workflows/netflix-top10.yml` runs
 `Netflix_Top10_Downloader.ipynb` every Wednesday and commits the files only when a new week
 has appeared. It then runs `update_readme_links.py` to refresh the list in the section above. To refresh right away: **Actions → Netflix Top 10 weekly download → Run workflow**.
 
-To run the notebook on your own computer, open it in Jupyter and choose
-**Restart & Run All**. It prints the full path of every file it saves. In Google Colab,
-it also sends the new CSV files to your browser's Downloads folder. Set
-`PUSH_TO_GITHUB = True` in its Settings cell to push from your computer instead.
-
 ## Source
 
 Netflix, *Global Top 10*, https://top10.netflix.com. Cite Netflix as the source and the
