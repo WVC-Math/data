@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-29",
+ "files": [
+  {
+   "name": "pums college households sample 2024",
+   "path": "pums_college_households_sample_2024.csv",
+   "rows": 4773
+  },
+  {
+   "name": "pums college persons households joined 2024",
+   "path": "pums_college_persons_households_joined_2024.csv",
+   "rows": 5000
+  },
+  {
+   "name": "pums college persons sample 2024",
+   "path": "pums_college_persons_sample_2024.csv",
+   "rows": 5000
+  }
+ ]
+}
