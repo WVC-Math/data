@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Census Sampler</title>
+<style>
+  :root { --ink: #1c2b33; --muted: #5d6b73; --line: #cfd8dc; --accent: #0b6e69; --bg: #f6f8f8; --warn: #9a3412; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 16px; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1 { font-size: 17px; margin: 0 0 2px; }
+  p.lead { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  select, input { width: 100%; padding: 7px 8px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  button { margin-top: 14px; width: 100%; padding: 9px 10px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.secondary { margin-top: 8px; color: var(--accent); background: #fff; border: 1px solid var(--accent); }
+  #status { margin-top: 12px; font-size: 13px; min-height: 1.4em; }
+  #status.error { color: var(--warn); }
+  select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+</style>
+</head>
+<body>
+  <h1>Census Sampler</h1>
+  <p class="lead">Draw your own random sample from a class data file. The same seed always gives the same sample.</p>
+
+  <label for="dataset">Data file</label>
+  <select id="dataset" disabled><option>Loading the list…</option></select>
+  <div class="hint" id="fileinfo"></div>
+
+  <div class="row">
+    <div>
+      <label for="seed">Your seed</label>
+      <input id="seed" type="number" min="1" step="1" value="1234" inputmode="numeric">
+    </div>
+    <div>
+      <label for="size">Sample size</label>
+      <input id="size" type="number" min="1" step="1" value="300" inputmode="numeric">
+    </div>
+  </div>
+  <div class="hint">Leave the sample size blank to load every row.</div>
+
+  <button id="send" disabled>Send sample to CODAP</button>
+  <button id="download" class="secondary" disabled>Download sample as CSV</button>
+  <div id="status" role="status" aria-live="polite"></div>
+
+<script src="iframe-phone.js"></script>
+<script src="sampler.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // Where the data lives: the data/ folder beside this plugin's folder. Override with ?data=https://example.org/folder/ in the plugin's URL.
+  var params = new URLSearchParams(location.search);
+  var DATA_BASE = params.get("data") || "../data/";
+  if (!/\/$/.test(DATA_BASE)) DATA_BASE += "/";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var inCodap = window.parent !== window;
+  var phone = null, manifest = [], cache = {};
+
+  function status(text, isError) {
+    $("status").textContent = text;
+    $("status").className = isError ? "error" : "";
+  }
+
+  // ---- Talking to CODAP -------------------------------------------------------------------
+  // iframe-phone calls the callback with an Error after 2 seconds and again when the real
+  // reply arrives, so we ignore the early call and keep waiting (up to 60 seconds).
+  function codap(message) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (!done) { done = true; reject(new Error("CODAP did not answer. Is this page open inside CODAP?")); }
+      }, 60000);
+      phone.call(message, function (reply, err) {
+        if (done || err) return;
+        done = true; clearTimeout(timer); resolve(reply);
+      });
+    });
+  }
+
+  if (inCodap) {
+    phone = new iframePhone.IframePhoneRpcEndpoint(function (request, respond) { respond({ success: true }); },
+                                                   "data-interactive", window.parent);
+    codap({ action: "update", resource: "interactiveFrame",
+            values: { name: "CensusSampler", title: "Census Sampler", version: "1.0",
+                      dimensions: { width: 340, height: 430 } } })
+      .catch(function () { /* still usable through the download button */ });
+  } else {
+    $("send").textContent = "Send sample to CODAP (open this page in CODAP)";
+  }
+
+  // ---- Data ------------------------------------------------------------------------------
+  function loadManifest() {
+    return fetch(DATA_BASE + "datasets.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (m) {
+        manifest = m.files || [];
+        if (!manifest.length) throw new Error("the list is empty");
+        $("dataset").innerHTML = "";
+        manifest.forEach(function (f, i) {
+          var o = document.createElement("option");
+          o.value = i; o.textContent = f.name;
+          $("dataset").appendChild(o);
+        });
+        $("dataset").disabled = false;
+        $("send").disabled = !inCodap;
+        $("download").disabled = false;
+        showInfo();
+        status(m.updated ? "Data last updated " + m.updated + "." : "");
+      })
+      .catch(function (e) {
+        $("dataset").innerHTML = "<option>No data files found</option>";
+        status("Could not read the list of data files at " + DATA_BASE + "datasets.json (" + e.message + ").", true);
+      });
+  }
+
+  function showInfo() {
+    var f = manifest[$("dataset").value];
+    $("fileinfo").textContent = f && f.rows ? f.rows.toLocaleString() + " rows in this file" : "";
+  }
+
+  function loadCsv(file) {
+    if (cache[file.path]) return Promise.resolve(cache[file.path]);
+    return fetch(DATA_BASE + file.path)
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status + " for " + file.path); return r.text(); })
+      .then(function (text) {
+        var parsed = Sampler.parseCsv(text);
+        if (!parsed.header.length || !parsed.rows.length) throw new Error("the file has no rows");
+        parsed.types = Sampler.columnTypes(parsed.header, parsed.rows);
+        cache[file.path] = parsed;
+        return parsed;
+      });
+  }
+
+  // Read the form, load the file and draw the sample.
+  function drawSample() {
+    var file = manifest[$("dataset").value];
+    var seed = parseInt($("seed").value, 10);
+    var sizeText = $("size").value.trim();
+    if (!(seed >= 1)) return Promise.reject(new Error("Type a whole number of 1 or more for your seed."));
+    if (sizeText !== "" && !(parseInt(sizeText, 10) >= 1)) return Promise.reject(new Error("Sample size must be a whole number of 1 or more, or blank."));
+    status("Loading " + file.name + "…");
+    return loadCsv(file).then(function (data) {
+      var total = data.rows.length;
+      var n = sizeText === "" ? total : Math.min(parseInt(sizeText, 10), total);
+      var indexes = n === total ? data.rows.map(function (_, i) { return i; }) : Sampler.sampleIndexes(total, n, seed);
+      return { file: file, seed: seed, n: n, total: total, header: data.header, types: data.types,
+               items: Sampler.toItems(data.header, data.types, data.rows, indexes) };
+    });
+  }
+
+  function sampleName(s) {
+    var base = s.file.path.split("/").pop().replace(/\.csv$/i, "");
+    return s.n === s.total ? base : base + "_seed" + s.seed + "_n" + s.n;
+  }
+
+  function sendToCodap() {
+    busy(true);
+    drawSample().then(function (s) {
+      var name = sampleName(s);
+      var attrs = s.header.map(function (h, j) { return { name: h, type: s.types[j] }; });
+      status("Sending " + s.n.toLocaleString() + " rows to CODAP…");
+      return codap({ action: "delete", resource: "dataContext[" + name + "]" })   // replace an earlier copy, if any
+        .then(function () {
+          return codap({ action: "create", resource: "dataContext",
+                         values: { name: name, title: name, collections: [{ name: "cases", attrs: attrs }] } });
+        })
+        .then(function (reply) {
+          if (!reply || !reply.success) throw new Error("CODAP could not create the data set.");
+          var chunks = [];
+          for (var i = 0; i < s.items.length; i += 200) chunks.push(s.items.slice(i, i + 200));
+          return chunks.reduce(function (p, chunk) {
+            return p.then(function () {
+              return codap({ action: "create", resource: "dataContext[" + name + "].item", values: chunk })
+                .then(function (r) { if (!r || !r.success) throw new Error("CODAP refused some rows."); });
+            });
+          }, Promise.resolve());
+        })
+        .then(function () {
+          return codap({ action: "create", resource: "component", values: { type: "caseTable", dataContext: name } });
+        })
+        .then(function () {
+          status(s.n === s.total
+            ? "Loaded all " + s.total.toLocaleString() + " rows as “" + name + "”."
+            : "Seed " + s.seed + ": loaded " + s.n.toLocaleString() + " of " + s.total.toLocaleString() + " rows as “" + name + "”.");
+        });
+    }).catch(function (e) { status(e.message, true); }).then(function () { busy(false); });
+  }
+
+  function downloadCsv() {
+    busy(true);
+    drawSample().then(function (s) {
+      var blob = new Blob([Sampler.toCsv(s.header, s.items)], { type: "text/csv" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = sampleName(s) + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      status("Downloaded " + s.n.toLocaleString() + " rows as " + a.download + ".");
+    }).catch(function (e) { status(e.message, true); }).then(function () { busy(false); });
+  }
+
+  function busy(on) {
+    $("send").disabled = on || !inCodap || !manifest.length;
+    $("download").disabled = on || !manifest.length;
+  }
+
+  $("dataset").addEventListener("change", showInfo);
+  $("send").addEventListener("click", sendToCodap);
+  $("download").addEventListener("click", downloadCsv);
+  loadManifest();
+})();
+</script>
+</body>
+</html>
