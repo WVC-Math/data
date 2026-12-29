@@ -55,7 +55,7 @@ The simplest way is to keep only one row per title, use each title's first week 
 
 [Open the Netflix Top 10 plugin in CODAP](https://codap.concord.org/app/?di=https://wvc-math.github.io/data/netflix-top10/codap/index.html)
 
-The plugin ([`codap/index.html`](codap/index.html)) loads the latest data and lets students
+The [plugin](https://codap.concord.org/app/?di=https://wvc-math.github.io/data/netflix-top10/codap/index.html) loads the latest data and lets students
 choose weeks, lists (Films/TV × English/Non-English), every week or debut week only, and a flat or
 grouped table, then sends the cases to a CODAP table. It needs GitHub Pages turned on for this
 repository (Settings → Pages → Deploy from branch `main`, folder `/ (root)`).
