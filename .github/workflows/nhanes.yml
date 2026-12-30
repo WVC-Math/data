@@ -1,0 +1,57 @@
+name: NHANES yearly update check
+
+# Runs nhanes/NHANES_Build_Data.ipynb and commits the CSV files to nhanes/data/.
+# The CDC releases NHANES in cycles of about two years, so this checks once a year,
+# on December 15 at 15:23 UTC (7:23 am Pacific standard time). It can also be started
+# by hand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "23 15 15 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nhanes
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install pandas matplotlib requests nbconvert ipykernel
+
+      - name: Run the notebook
+        working-directory: nhanes
+        run: |
+          jupyter nbconvert --to notebook --execute NHANES_Build_Data.ipynb \
+            --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=1200
+          # Show which cycle was used, and any newer cycle that is still missing files
+          grep -oE '(Using the|Cycle) [0-9]{4}-[0-9]{4}[^"\\]*' "$RUNNER_TEMP/NHANES_Build_Data.ipynb" \
+            | sed 's/^/::notice::/' || true
+
+      - name: Update the list of files in the README
+        run: python nhanes/update_readme_links.py
+
+      - name: Commit new data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nhanes/data nhanes/README.md
+          # Commit only when a CSV changed, not just the date inside a data dictionary
+          if ! git diff --cached --name-only | grep -q '\.csv$'; then
+            echo "No new or corrected NHANES data; nothing to commit."
+            exit 0
+          fi
+          YEAR=$(ls nhanes/data/nhanes_adults_*.csv | sed 's/.*_\([0-9]*\)\.csv/\1/' | sort | tail -n 1)
+          git commit -m "NHANES data for the cycle ending in ${YEAR}"
+          git push
