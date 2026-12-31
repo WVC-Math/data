@@ -11,6 +11,7 @@ The NHANES data set holds real body measurements and blood pressure readings for
 | `nhanes1meanInferenceLesson.ipynb` | Inference for One Mean Lesson in Jupyter Notebook using Python |
 | `nhanes1meanInferenceLesson.codap` | Inference for One Mean Lesson for CODAP |
 | `NHANES_Statistics_Lessons.pptx` | Slides: the data set (1 to 6), Lesson 1 (7 to 19), Lesson 2 (20 to 30), more questions (31) |
+
 ## About the data set
 The National Health and Nutrition Examination Survey (NHANES) is run by the Centers for Disease Control and Prevention (CDC). It interviews people across the United States and gives them a physical exam, so height, weight and blood pressure are measured rather than self-reported.
 
@@ -29,6 +30,7 @@ The National Health and Nutrition Examination Survey (NHANES) is run by the Cent
 | [nhanes_body_measures_2023.csv](https://raw.githubusercontent.com/WVC-Math/data/main/nhanes/data/nhanes_body_measures_2023.csv) | Waist, hip and arm circumference, arm and leg length | 5,503 |
 | [nhanes_exam_lab_2023.csv](https://raw.githubusercontent.com/WVC-Math/data/main/nhanes/data/nhanes_exam_lab_2023.csv) | Pulse, cholesterol, glucose, blood counts, vitamin D, metals | 2,918 |
 | [nhanes_diet_questionnaire_2023.csv](https://raw.githubusercontent.com/WVC-Math/data/main/nhanes/data/nhanes_diet_questionnaire_2023.csv) | Two days of diet, sleep, activity, health history | 3,984 |
+
 ## Opening the data
 Nothing needs to be installed.
 
@@ -38,8 +40,8 @@ Nothing needs to be installed.
 | CODAP | Open the lesson document with the link in the [README](https://github.com/WVC-Math/data/blob/main/nhanes/README.md#sample-lessons), or go to [codap.concord.org/app](https://codap.concord.org/app/) and choose File > OpenCan also choose variables and filters to load the desired subset of data using: [https://codap.concord.org/app/?di=https://wvc-math.github.io/data/nhanes/codap/index.html](https://codap.concord.org/app/?di=https://wvc-math.github.io/data/nhanes/codap/index.html)  | The data are stored inside the document. No account is needed. |
 | StatCrunch | Data > Load > From file > On the Web, then paste the CSV link | [Slides](https://github.com/WVC-Math/data/blob/main/nhanes/teach_lib/NHANES_Statistics_Lesson_slides.pdf) 15 to 17 and 27 to 28 show the steps. StatCrunch needs a subscription. |
 | TI-83 or TI-84 | Enter summary statistics, or type in one of the small samples in this guide | The calculator cannot hold 5,764 rows. |
-## Data dictionary: core variables
 
+## Data dictionary: core variables
 
 | **Column** | **Type** | **What it holds** | **Mean and median** |
 | --- | --- | --- | --- |
@@ -53,7 +55,9 @@ Nothing needs to be installed.
 | `bmi` | Quantitative | Body mass index, kg/m² | 29.7 and 28.4 |
 | `systolic_bp` | Quantitative | Systolic (top number) blood pressure, mm Hg; mean of up to 3 readings | 123.0 and 120.7 |
 | `diastolic_bp` | Quantitative | Diastolic (bottom number) blood pressure, mm Hg; mean of up to 3 readings | 74.8 and 74.0 |
+
 Each CSV has its own full dictionary in the [data folder](https://github.com/WVC-Math/data/tree/main/nhanes/data).
+
 ## Caution
 - **These are not official U.S. estimates.** NHANES samples some groups at higher rates and supplies weights to correct for it. These files leave the weights out. Say “adults in this file”, not “Americans”.
 
@@ -64,6 +68,7 @@ Each CSV has its own full dictionary in the [data folder](https://github.com/WVC
 - **Weight and BMI can be sensitive.** Keep discussion on the shape of the distribution. Don’t ask students to share or compare their own measurements.
 
 - **The data are not for diagnosis,** but for statistical learning.
+
 ## Lesson 1: the normal distribution
 **Lesson goals:** describe shape and center, decide if a normal model fits, find and interpret a z-score, use the model to find a proportion and a percentile, and explain what goes wrong on skewed data.
 
@@ -80,8 +85,8 @@ Each CSV has its own full dictionary in the [data folder](https://github.com/WVC
 | 35-50 | Area under the normal curve; “Your Turn” with men’s heights | Students sketch and shade first, then compare with the graphs. If time is short, assign “Your Turn” as homework |
 | 50-55 | When the model fails: BMI | The software gives an answer either way. Ask why that is a trap |
 | 55-60 | Summary and exit ticket | “What should you check before using a normal model for blood pressure?” |
-### Characteristics of a subset of data
 
+### Characteristics of a subset of data
 
 | **Measure (3,146 women)** | **Height (cm)** | **BMI (kg/m²)** |
 | --- | --- | --- |
@@ -98,7 +103,9 @@ Each CSV has its own full dictionary in the [data folder](https://github.com/WVC
 | Taller than 170 cm | 0.0960 | 0.0954 |
 | Between 155 and 170 cm | 0.6987 | 0.6933 |
 | 90th percentile | 169.8 cm | 169.9 cm |
+
 ### Key points to say aloud
+
 - Look at the shape before you choose a model.
 
 - The area under the curve is a proportion. A cumulative function gives the area to the left, so subtract from 1 for “taller than”.
@@ -106,7 +113,9 @@ Each CSV has its own full dictionary in the [data folder](https://github.com/WVC
 - A z-score puts values from different groups on one scale.
 
 - A normal model on skewed data goes wrong most in the tails. For BMI below 17, it predicts 4.5% and the data show 0.4%.
+
 ### On a TI-83 or TI-84
+
 Use the mean 160.8 and SD 7.05. The distribution menu is `2nd` `VARS` (DISTR).
 
 | **Question** | **Keystrokes** | **Answer** |
@@ -116,18 +125,23 @@ Use the mean 160.8 and SD 7.05. The distribution menu is `2nd` `VARS` (DISTR).
 | Taller than 170 cm | `normalcdf(170,1E99,160.8,7.05)` | 0.0960 |
 | Between 155 and 170 cm | `normalcdf(155,170,160.8,7.05)` | 0.6987 |
 | 90th percentile | `invNorm(.90,160.8,7.05)` | 169.8 |
+
 **To practice with a list,** enter the heights of these 20 randomly chosen women in L1:
 
 159.8, 155.5, 160.0, 160.9, 167.3, 165.3, 181.6, 147.9, 154.1, 164.6, 142.0, 158.9, 166.9, 157.4, 150.8, 170.4, 158.4, 162.0, 169.6, 159.5
 
 `STAT` > CALC > 1-Var Stats gives a mean of 160.65, Sx = 8.69, minX = 142, Q1 = 156.45, Med = 159.9, Q3 = 166.1 and maxX = 181.6. Ask why these differ from the values for all 3,146 women.
+
 ### Notes
+
 - Even a large data set is not necessarily normally distributed.  The BMI histogram has 3,146 values and is clearly skewed.
 
 - A negative z-score means the value is below the mean.
 
 - A useful model is close, may not be perfectly matched.
+
 ## Lesson 2: confidence interval and hypothesis test for one mean
+
 **Lesson goals:** to tell a parameter from a statistic, check the conditions for a t procedure, build and interpret a confidence interval, carry out a one-sample t-test and interpret the result, and explain confidence level and Type I and Type II errors.
 
 **Before this lesson:** the sampling distribution of sample means.
@@ -146,6 +160,7 @@ Use the mean 160.8 and SD 7.05. The distribution menu is `2nd` `VARS` (DISTR).
 | 40-52 | Hypothesis test; “Your Turn” with ages 40 to 59 | Each student uses the last 3 digits of an ID as the seed. Collect decisions on the board |
 | 52-55 | Reveal the truth | Compare the class’s decisions with the true mean |
 | 55-60 | Summary and exit ticket | “A 95% interval is (118, 126). What happens in a test of μ = 120?” |
+
 ### What students should find: the class sample
 
 
@@ -160,11 +175,15 @@ Use the mean 160.8 and SD 7.05. The distribution menu is `2nd` `VARS` (DISTR).
 | Intervals that capture the mean, out of 100 | 95 |
 | Population mean, ages 60+ | 129.10 |
 | Population mean, ages 40 to 59 | 121.45 |
+
 ### What to expect from “Your Turn”
+
 For ages 40 to 59 the true mean, 121.45, is very close to 120. In 1,000 simulated samples of 40, only 72 rejected μ = 120. **Expect almost everyone to fail to reject a false null hypothesis,** which is a Type II error. For ages 60 and older, 846 of 1,000 samples rejected it.
 
 The same ID number gives a different sample in CODAP than in the notebook. For example, seed 123 gives a mean of 116.59 in the notebook and 118.67 in CODAP.
+
 ### Key points to say aloud
+
 - 95% describes the method, not one finished interval.
 
 - A small P-value means the sample would be surprising if the null hypothesis were true. It is not the probability that the null hypothesis is true.
@@ -172,7 +191,9 @@ The same ID number gives a different sample in CODAP than in the notebook. For e
 - Failing to reject the null hypothesis is not proof.  A hypothesis test involves a random sample and uncertainty.
 
 - A two-sided test at α = 0.05 and a 95% interval for a mean always agree when using the same sample.
+
 ### On a TI-83 or TI-84
+
 1. Test: `STAT` > TESTS > 2:T-Test. Set Inpt to Stats. Enter μ₀ = 120, x̄ = 132.12, Sx = 17.48, n = 40 and choose ≠μ₀. Calculate gives t = 4.385 and p = 8.5E-5, which means 0.000085.
 
 2. Interval: `STAT` > TESTS > 8:TInterval. Set Inpt to Stats, enter the same x̄, Sx and n, and set C-Level to .95. Calculate gives (126.53, 137.71).
@@ -180,14 +201,19 @@ The same ID number gives a different sample in CODAP than in the notebook. For e
 **To start from data,** enter the class sample of 40 blood pressures in L1, and set Inpt to Data:
 
 130.0, 151.3, 119.3, 145.7, 126.0, 129.0, 135.7, 152.7, 139.0, 103.7, 154.0, 129.3, 140.0, 132.3, 182.0, 118.7, 166.7, 122.3, 130.3, 151.0, 114.0, 137.0, 140.3, 126.7, 110.0, 116.7, 125.0, 95.0, 134.7, 130.0, 116.0, 115.3, 111.0, 140.3, 144.0, 142.7, 109.0, 124.0, 149.7, 144.3
+
 ### Common misconceptions
+
 - “There is a 95% chance that the mean is in my interval.” The mean is fixed. The method works for about 95% of random samples.
 
 - “P = 0.0001 means the difference is large.” It measures evidence, not size. The interval shows the size.
 
 - “Fail to reject the null hypothesis indicates the population mean is 120.” The reveal shows that it isn’t.
+
 ## Answers to the lesson questions
+
 Question numbers are the same in the Jupyter notebook and the CODAP document. This guide is in a public repository, so students may be able to find these answers.
+
 ### Lesson 1 Normal Distribution
 
 
@@ -207,7 +233,9 @@ Question numbers are the same in the Jupyter notebook and the CODAP document. Th
 | Q12. Who is more unusual for their sex: a woman who is 175 cm tall or a man who is 188 cm tall? Use z-scores. | The woman. Her z-score is (175 − 160.8) / 7.05 = 2.01. The man's is (188 − 174.48) / 7.73 = 1.75. |
 | Q13. Where does the model predict too many women, and where too few? Connect your answer to the shape of the BMI histogram. | Too many at the low end (4.5% predicted, 0.4% actual) and too few at the high end (0.5% predicted, 2.0% actual). BMI is skewed right: it has a short left tail and a long right tail, but the normal curve gives both tails the same length. |
 | Exit ticket. A classmate uses a normal model to find the proportion of adults with systolic blood pressure above 160. What should they check first, and how? | The shape. They should draw a histogram and compare the mean with the median, or check the empirical rule. Systolic blood pressure is skewed right in this data, so the model could be wrong in the upper tail. |
+
 **Your Turn, men’s heights:** mean 174.48 and SD 7.73. Taller than 180 cm: 0.2376. 25th percentile: 169.3 cm.
+
 ### Lesson 2 Inference for One Mean
 
 
@@ -240,13 +268,17 @@ Results describe everyone in the file. For inference activities, have students d
 | Two categorical variables | Is having been told you have high blood pressure related to age group? (Yes: 11%, 35% and 55%, youngest to oldest) | `age_group`, `told_high_bp`; diet and questionnaire file |
 | Skewed data | Why is the mean triglyceride level (121) so far above the median (100)? | `triglycerides`; exam and lab file |
 | Sampling and bias | NHANES samples some groups at higher rates. What goes wrong if we call our results “U.S. averages”? | Discussion |
+
 ## Using the data responsibly
+
 - **Association is not causation.**
 
 - **Do not try to identify anyone.** These are real people, and the CDC removed identifying details.
 
 - **Preview the diet and questionnaire file** before class, since it includes health history.
+
 ## Sources
+
 The numbers in this guide were computed from the 2023 files in the nhanes/data folder.
 
 - Data files, dictionaries, build notebook and CDC source links: [WVC-Math/data, nhanes](https://github.com/WVC-Math/data/tree/main/nhanes)
