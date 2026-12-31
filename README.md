@@ -15,4 +15,7 @@ Each data set contains the following branches:
     - CODAP documents for both summary and inferential statistics concepts.
 
 ## Data sets
-- [Netflix Top 10](netflix-top10/): Netflix's official global weekly Top 10, refreshed every Wednesday by GitHub Actions, with a CODAP plugin.
+Each data set below are in CSV form and comes with an instructor's guide, sample lessons in both summary and inferential statistics, in Jupyter Notebooks using Python, CODAP (Common Online Data Analysis Platform) documents, CODAP plugin, a slide deck, and instructions for use in StatCrunch and graphing calculators.
+- [American Community Survey Individuals with Some College Education](census_college/): 3 data files about 5000 records each: individual, household, and combined individual and household information. This is a random sample of 5000 individual, along with their household information. Refresh attempted every fall starting on October 15 for new data release by the US Census Bureau.
+- [Netflix Top 10](netflix-top10/): Netflix's official global weekly Top 10, refreshed every Wednesday.
+- [National Health and Nutrition Examination Survey (NHANES)](nhanes/): Released by CDC's Center for Health Statistics.  Contains over five thousand records.  Multiple data files that cover different aspects of the subject, such as demographics, body measurements, and diet. Update is attempted on Dec. 15 every year as new data seem to be released in fall in the past.
