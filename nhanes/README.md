@@ -6,11 +6,11 @@
 
 These five CSV files hold health data for 5,764 adults aged 20 and older, for use in introductory statistics courses. The data come from the National Health and Nutrition Examination Survey (NHANES), run by the National Center for Health Statistics at the Centers for Disease Control and Prevention (CDC). NHANES interviews people across the United States and gives them a physical exam.
 
-Heights within one sex are close to normal, while BMI and blood pressure are skewed right. That makes the data useful for lessons on shape and center, the normal distribution, and inference for a mean.
+Heights within each gender are normally distributed, while BMI and blood pressure distributions are skewed right. The data is useful for lessons on summary statistics, visualization, regression, and inferential statistics (confidence interval and hypothesis testing for proportion and mean).
 
 ## The files
 
-The CSV files and their data dictionaries are in [`data/`](data/). The year in each name is the last year of the survey cycle. Every file has the **same people in the same order**. The `id` column links them, and each file can also be used alone.
+The CSV files and their data dictionaries are in [`data/`](data/). The year in each name is the last year of the survey cycle. Every file has the same people in the same order. The `id` column links them, and each file can also be used alone.
 
 | File | What it holds | Columns | Rows with no blanks | Data dictionary |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ One row is one person, and each file has 5,764 rows.
 
 ### Direct links
 
-Use these in Python (`pd.read_csv()`), Google Sheets, or CODAP's *Import from URL*. A newer survey cycle gets its own files, so these links keep working.
+Use these in Python (`pd.read_csv()`), CODAP's *Import from URL*, StatCrunch, or spreadsheet programs. A newer survey cycle gets its own files, so these links keep working.
 
 <!-- data-links:start -->
 **Survey cycle ending in 2023**
@@ -80,7 +80,7 @@ The notebook starts with the 8,860 people who took the physical exam. It keeps a
 
 ## Sample lessons
 
-The lessons are in [`teach_lib/`](teach_lib/), each as a Jupyter notebook and a CODAP document. Each is planned for a 60-minute class and follows the layout of the [APEX STATS modules](https://github.com/vectrlab/apex-stats-modules) from San José State University.
+The lessons are in [`teach_lib/`](teach_lib/), each as a Jupyter notebook using Python and a CODAP document. Each is planned for a 60-minute class.
 
 | Lesson | What students do | Jupyter | CODAP |
 | --- | --- | --- | --- |
@@ -93,9 +93,6 @@ NHANES comes out in cycles of about two years. The workflow in `.github/workflow
 
 - **New cycle:** the workflow adds five CSV files and their data dictionaries with the new year in their names, and lists them under Direct links. The older files stay.
 - **Correction to a cycle:** if the CDC changed the data, the workflow replaces that year's files.
-- **No change:** nothing is committed.
-
-To check right away: **Actions → NHANES yearly update check → Run workflow**. You can also [run the notebook in Colab](https://colab.research.google.com/github/WVC-Math/data/blob/main/nhanes/NHANES_Build_Data.ipynb).
 
 The counts and ranges in this README describe the 2023 files. The sample lessons also use the 2023 files, so their answers don't change when a new cycle arrives.
 
