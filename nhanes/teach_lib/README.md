@@ -6,8 +6,8 @@ An instructor's guide, a slide deck and two sample lessons to get you started wi
 
 | File | What it is | Open |
 | --- | --- | --- |
-| [nhanesInstructorsGuide](nhanesInstructorsGuide.pdf) | Instructor's guide: the data set, data dictionary, cautions, two timed lesson plans with answers, TI-83 and TI-84 steps, and more classroom activities | PDF |
-| [NHANES_Statistics_Lessons](NHANES_Statistics_Lessons.pdf) | Slide deck: introduction to the data set, then both lessons in Jupyter, CODAP, StatCrunch and on a TI-83 or TI-84 | PDF |
+| [nhanesInstructorsGuide](nhanesInstructorsGuide.md) | Instructor's guide: the data set, data dictionary, cautions, two timed lesson plans with answers, TI-83 and TI-84 steps, and more classroom activities | PDF |
+| [NHANES_Statistics_Lessons](NHANES_Statistics_Lessons_slides.pdf) | Slide deck: introduction to the data set, then both lessons in Jupyter, CODAP, StatCrunch and on a TI-83 or TI-84 | PDF |
 | [nhanesNormalDistributionLesson.ipynb](nhanesNormalDistributionLesson.ipynb) | Normal Distribution, Jupyter notebook: shape and center, checking a normal model, z-scores, areas and percentiles for women's heights, and why the model fails for BMI | [Open in Colab](https://colab.research.google.com/github/WVC-Math/data/blob/main/nhanes/teach_lib/nhanesNormalDistributionLesson.ipynb) |
 | [nhanesNormalDistributionLesson.codap](nhanesNormalDistributionLesson.codap) | Normal Distribution, CODAP document: the same lesson with graphs, sliders and calculators | [Open in CODAP](https://codap.concord.org/app/?url=https://raw.githubusercontent.com/WVC-Math/data/main/nhanes/teach_lib/nhanesNormalDistributionLesson.codap) |
 | [nhanes1meanInferenceLesson.ipynb](nhanes1meanInferenceLesson.ipynb) | Inference for one mean, Jupyter notebook: a random sample, a 95% confidence interval and a one-sample t-test for mean systolic blood pressure | [Open in Colab](https://colab.research.google.com/github/WVC-Math/data/blob/main/nhanes/teach_lib/nhanes1meanInferenceLesson.ipynb) |
