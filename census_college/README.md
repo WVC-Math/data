@@ -123,3 +123,5 @@ Sources for this dictionary:
 - 2025 ACS release schedule (the 2025 1-year PUMS date is listed as to be determined): [https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html](https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html)
 
 - 2021 PUMS access page (source of the download folder pattern): [https://www.census.gov/programs-surveys/acs/microdata/access.2021.html](https://www.census.gov/programs-surveys/acs/microdata/access.2021.html)
+
+Update is attempted every fall on the 15th of October, November, December, and January looking for possible new data release by the Census Bureau.
