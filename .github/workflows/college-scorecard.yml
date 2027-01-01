@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -33,6 +33,10 @@ jobs:
 
       - name: Run the notebook
         working-directory: college_scorecard
+        env:
+          # A free key from https://api.data.gov/signup/. The Scorecard's download site refuses
+          # GitHub's computers, so the notebook gets the data from api.data.gov instead.
+          SCORECARD_API_KEY: ${{ secrets.SCORECARD_API_KEY }}
         run: |
           jupyter nbconvert --to notebook --execute refresh_scorecard_data.ipynb \
             --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=1200
