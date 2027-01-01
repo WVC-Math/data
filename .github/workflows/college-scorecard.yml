@@ -1,0 +1,52 @@
+name: College Scorecard refresh
+
+# Runs college_scorecard/refresh_scorecard_data.ipynb and commits the files to college_scorecard/data/.
+# This is a yearly summer update. It looks for a new release on June 15, July 15 and August 15
+# at 15:41 UTC. The first run that finds one adds files with the year in their names, and the
+# later runs then do nothing. Files from earlier years are never changed. It can also be
+# started by hand from the Actions tab ("Run workflow").
+on:
+  schedule:
+    - cron: "41 15 15 6,7,8 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: college-scorecard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install pandas openpyxl jinja2 nbconvert ipykernel
+
+      - name: Run the notebook
+        working-directory: college_scorecard
+        run: |
+          jupyter nbconvert --to notebook --execute refresh_scorecard_data.ipynb \
+            --output-dir "$RUNNER_TEMP" --ExecutePreprocessor.timeout=1200
+
+      - name: Commit new data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add college_scorecard/data
+          if git diff --cached --quiet; then
+            echo "No new College Scorecard files; nothing to commit."
+            exit 0
+          fi
+          YEAR=$(python -c "import json; print(max(json.load(open('college_scorecard/data/scorecard_releases.json'))))")
+          git commit -m "College Scorecard files for ${YEAR}"
+          git pull --rebase
+          git push
