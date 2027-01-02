@@ -10,10 +10,9 @@ Each data set contains the following branches:
 - data: csv files
 - teach_lib: resourses for instructors to use the data set
     - Instructors' guide with data dictionary and suggested classroom activities
-    - Slide deck introducing the data set and sample lessons for Jupyter Notebook, CODAP, and graphing calculator
+    - Slide deck introducing the data set and sample lessons for Jupyter Notebooks, CODAP, StatCrunch, and graphing calculator
     - Sample Juypter Notebooks in Python and R for both summary and inferential statistics lessons.
     - CODAP documents for both summary and inferential statistics concepts.
-    - Instructions for StatCrunch and graphing calculators.
 
 ## Data sets
 Each data set below are in CSV form and comes with an instructor's guide, sample lessons in both summary and inferential statistics, in Jupyter Notebooks using Python, CODAP (Common Online Data Analysis Platform) documents, CODAP plugin, a slide deck, and instructions for use in StatCrunch and graphing calculators.
